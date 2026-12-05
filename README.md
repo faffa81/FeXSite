@@ -1,6 +1,11 @@
-# fex-site
+# FeX website
 
 The client-facing website for FeX, a fast, modern DDNet client.
+
+The FeX project is three separate repositories that share one folder: this site
+in `website/`, the client in `client/` and the launcher in `client/launcher/`.
+Each has its own history and is committed and pushed on its own — see
+[`AGENTS.md`](AGENTS.md) for that rule.
 
 Pages: a marketing homepage, `/download`, `/roadmap` and `/changelog`. Static
 output, no backend, no database.
@@ -21,7 +26,8 @@ npm run typecheck
 ## Changelog
 
 `/changelog` and the homepage "What's new" card render the client repository's
-own [`CHANGELOG.md`](https://github.com/faffa81/FeX-2026/blob/master/CHANGELOG.md).
+own `CHANGELOG.md` from `../client/`
+(and [on GitHub](https://github.com/faffa81/FeX-2026/blob/master/CHANGELOG.md)).
 There is no separate site changelog to keep in sync: write the notes once, in
 the client repo, in [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 format.
@@ -55,8 +61,8 @@ format.
 it with:
 
 ```sh
-npm run sync-changelog                  # finds the client checkout next door
-npm run sync-changelog -- ../FeX-2026   # or point at it
+npm run sync-changelog                          # uses ../client
+npm run sync-changelog -- ../FeX-2026           # or point at it
 ```
 
 `npm run dev` and `npm run build` run it first. When the client checkout is not
@@ -96,16 +102,17 @@ planned ones.
 
 ## Deploying (GitHub Pages)
 
-`.github/workflows/deploy.yml` builds and publishes on every push to `main`.
+The repository is [`faffa81/FeXSite`](https://github.com/faffa81/FeXSite) and
+the site is served at <https://faffa81.github.io/FeXSite/>.
+`.github/workflows/deploy.yml` builds and publishes it on every push to `main`,
+so there is no `gh-pages` branch to maintain.
 
-One-time setup: push this repository to GitHub, then in **Settings → Pages** set
-**Source** to **GitHub Actions**. The site appears at
-`https://<user>.github.io/<repository>/`.
-
-The workflow passes `VITE_BASE=/<repository>/` so assets resolve under the
-project page path. `/changelog` and the other routes survive a direct load
-because the build also writes `dist/404.html` (a copy of `index.html`), which
-GitHub Pages serves for unknown paths.
+Pages is set to build through **GitHub Actions**
+(**Settings → Pages → Source: GitHub Actions**). The workflow passes
+`VITE_BASE=/<repository>/` so assets resolve under the project page path, and
+`/changelog` and the other routes survive a direct load because the build also
+writes `dist/404.html` (a copy of `index.html`), which GitHub Pages serves for
+unknown paths.
 
 For a custom domain, add a `CNAME` file in `public/`, map the domain in
 **Settings → Pages**, and drop the `VITE_BASE` override so assets load from `/`.
@@ -121,8 +128,9 @@ For a custom domain, add a `CNAME` file in `public/`, map the domain in
 ## Structure
 
 ```
+AGENTS.md                 git and content rules for this repository
 src/generated/changelog.md client CHANGELOG.md, synced before dev and build
-scripts/sync-changelog.mjs mirrors the client changelog into src/generated/
+scripts/sync-changelog.mjs mirrors ../client/CHANGELOG.md into src/generated/
 public/                   logo files
 scripts/spa-fallback.mjs  copies dist/index.html to dist/404.html after build
 src/App.tsx               shell: header, routes, footer, scroll handling

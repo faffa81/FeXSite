@@ -3,8 +3,11 @@
  * Copies the FeX client repository's CHANGELOG.md into src/generated/ so the
  * site always renders the real file instead of a hand-maintained copy.
  *
- *   npm run sync-changelog             # finds the client checkout next door
- *   npm run sync-changelog -- ../FeX   # or point at it
+ *   npm run sync-changelog                   # uses ../client, the checkout next door
+ *   npm run sync-changelog -- ../FeX-2026    # or point at it
+ *
+ * The FeX layout keeps the client at ../client, next to this website folder. A
+ * standalone clone is also found when it sits next to this folder.
  *
  * Runs before `dev` and `build`. When the client checkout is missing (a CI
  * checkout, for example) the existing copy is kept and this only warns, so a
@@ -23,8 +26,22 @@ import { fileURLToPath } from "node:url";
 const siteRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const target = resolve(siteRoot, "src/generated/changelog.md");
 
-/** A client checkout is a sibling folder with both a CHANGELOG and a VERSION. */
+/** A client checkout has both a CHANGELOG and a VERSION file. */
+function isClientRepo(dir) {
+  return (
+    existsSync(resolve(dir, "CHANGELOG.md")) &&
+    existsSync(resolve(dir, "VERSION"))
+  );
+}
+
 function findClientRepo() {
+  // The FeX layout: FeX/website and FeX/client side by side.
+  const neighbour = resolve(siteRoot, "..", "client");
+  if (isClientRepo(neighbour)) {
+    return neighbour;
+  }
+
+  // A standalone clone dropped next to this folder.
   let entries = [];
 
   try {
@@ -39,10 +56,7 @@ function findClientRepo() {
     }
 
     const dir = resolve(siteRoot, "..", entry.name);
-    if (
-      existsSync(resolve(dir, "CHANGELOG.md")) &&
-      existsSync(resolve(dir, "VERSION"))
-    ) {
+    if (isClientRepo(dir)) {
       return dir;
     }
   }
@@ -63,7 +77,7 @@ if (!source || !existsSync(source)) {
 
   console.error(
     "[changelog] no client checkout found and no bundled copy exists. " +
-      "Run: npm run sync-changelog -- ../path/to/FeX-2026",
+      "Run: npm run sync-changelog -- ../FeX-2026",
   );
   process.exit(1);
 }
