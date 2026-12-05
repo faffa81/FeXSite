@@ -663,6 +663,7 @@ button {
 
 .changelog-section {
   padding-top: clamp(1rem, 2vw, 1.5rem);
+  padding-bottom: clamp(1.5rem, 4vw, 2.5rem);
 }
 
 .changelog-list {
@@ -1213,6 +1214,7 @@ html {
 /* ---------------------------------------------------------- roadmap page */
 .roadmap-section {
   padding-top: clamp(1rem, 2vw, 1.5rem);
+  padding-bottom: clamp(1.5rem, 4vw, 2.5rem);
 }
 
 .roadmap-page-list {
@@ -1326,5 +1328,148 @@ html {
   .roadmap-item:hover,
   .asset-button:hover {
     transform: none;
+  }
+}
+/* ------------------------------------------------------- roadmap timeline */
+.timeline-group + .timeline-group {
+  margin-top: clamp(2.25rem, 5vw, 3.25rem);
+}
+
+.timeline-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+}
+
+.timeline-group-head h2 {
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.timeline-group-blurb {
+  margin-top: 0.4rem;
+  max-width: 60ch;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 1.35rem;
+  padding-left: 0;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 25px;
+  top: 1.1rem;
+  bottom: 1.1rem;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    var(--accent-line),
+    var(--line) 65%,
+    transparent
+  );
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: start;
+  gap: 0 1rem;
+  padding: 0.55rem 0;
+}
+
+.timeline-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-left: 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.timeline-item[data-status="planned"] .timeline-node {
+  border-color: var(--accent-line);
+  background: rgba(255, 51, 75, 0.12);
+  color: var(--accent);
+}
+
+.timeline-item:hover .timeline-node {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.timeline-body {
+  padding: 0.45rem 0.9rem 0.45rem 0.25rem;
+  border-radius: 12px;
+  transition: background-color 0.2s ease;
+}
+
+.timeline-item:hover .timeline-body {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.timeline-body h3 {
+  font-size: 1rem;
+  font-weight: 640;
+  letter-spacing: -0.01em;
+}
+
+.timeline-item[data-status="planned"] .timeline-body h3 {
+  color: var(--text);
+}
+
+.timeline-item[data-status="inherited"] .timeline-body h3 {
+  color: var(--text-muted);
+}
+
+.timeline-body p {
+  margin-top: 0.25rem;
+  max-width: 62ch;
+  color: var(--text-muted);
+  font-size: 0.91rem;
+}
+
+@media (max-width: 520px) {
+  .timeline {
+    margin-top: 1.1rem;
+  }
+
+  .timeline::before {
+    left: 17px;
+  }
+
+  .timeline-item {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 0 0.75rem;
+  }
+
+  .timeline-node {
+    width: 26px;
+    height: 26px;
+    margin-left: 4px;
+    font-size: 0.66rem;
+  }
+
+  .timeline-body {
+    padding: 0.35rem 0 0.35rem 0.1rem;
   }
 }

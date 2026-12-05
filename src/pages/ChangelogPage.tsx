@@ -11,10 +11,9 @@ export function ChangelogPage() {
       <section className="page-head">
         <div className="shell">
           <p className="kicker">Changelog</p>
-          <h1>Every change, newest first.</h1>
+          <h1>What is new in FeX.</h1>
           <p className="page-lede">
-            This page is rendered from <code>changelog.md</code> in the
-            repository, so the file and the site cannot drift apart.
+            Every feature in the current build, newest first.
           </p>
         </div>
       </section>

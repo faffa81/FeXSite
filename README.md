@@ -43,12 +43,9 @@ source of truth. To publish new notes:
    `### Changed`, `### Fixed`, `### Removed` (skip empty ones) and start items
    with `- `. Wrapped lines are joined back into their bullet.
 
-`changelog.md` is a copy of the client's `CHANGELOG.md`. When the client
-publishes a release, copy the file over and commit:
-
-```sh
-cp ../<client-repo>/CHANGELOG.md changelog.md
-```
+Keep the file written for players: a handful of short `- ` lines per
+release, describing what is new. The client repository's `CHANGELOG.md` stays
+the full engineering log; this page only needs the highlights.
 
 The parser (`src/lib/changelog.ts`) reads `##` release headings and `###`
 section headings, sorts entries newest first, pins `## [Unreleased]` to the top
