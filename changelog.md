@@ -2,7 +2,7 @@
 
 What is new in FeX, newest first.
 
-## [2026.1] - 2026-12-06
+## [2026.1-beta] - 2026-12-06
 
 ### Added
 
