@@ -187,7 +187,12 @@ export function sortEntries(entries: ChangelogEntry[]): ChangelogEntry[] {
       return 0;
     }
 
-    return bTime - aTime;
+    if (aTime !== bTime) {
+      return bTime - aTime;
+    }
+
+    // Same day: the final release sorts above its pre-release.
+    return Number(a.version.includes("-")) - Number(b.version.includes("-"));
   });
 }
 
