@@ -22,6 +22,8 @@ export function useReveal(deps: readonly unknown[] = []): void {
       typeof IntersectionObserver === "undefined" ||
       document.visibilityState === "hidden"
     ) {
+      // Skip the fade as well: a hidden document never advances a transition.
+      document.documentElement.classList.add("no-reveal-transition");
       nodes.forEach((node) => node.classList.add("is-visible"));
       return;
     }
