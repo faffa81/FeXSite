@@ -28,12 +28,17 @@ Push means deploy: `main` is published to GitHub Pages by
 `.github/workflows/deploy.yml` on every push. Run `npm run build` before
 pushing.
 
-## The changelog is not written here
+## The changelog is written here
 
-`/changelog` and the homepage "What's new" card render the client's own
-`CHANGELOG.md` from `../client/`. Never add release notes to this repository:
-write them in `../client/CHANGELOG.md`, then run `npm run sync-changelog` to
-refresh the bundled copy. See `README.md`.
+[`CHANGELOG.md`](CHANGELOG.md) at the root of this repository **is** the
+changelog: `/changelog` and the homepage "What's new" card render that file
+directly, with no copy to sync. The client repository has no changelog any
+more, and `../client/AGENTS.md` sends changelog work here.
+
+Any change to the changelog is a change in this repository: edit the file
+here, run `npm run build`, then commit it on its own as `content: …` and push
+from this folder. Never write release notes into the client, and never stage
+a file from `../client` into a commit here.
 
 ## Voice and design
 

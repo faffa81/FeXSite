@@ -6,10 +6,7 @@
   "description": "The FeX client website: marketing page and rendered changelog.",
   "scripts": {
     "dev": "vite",
-    "sync-changelog": "node scripts/sync-changelog.mjs",
-    "predev": "node scripts/sync-changelog.mjs",
     "build": "tsc --noEmit && vite build && node scripts/spa-fallback.mjs",
-    "prebuild": "node scripts/sync-changelog.mjs",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview"
   },

@@ -25,12 +25,11 @@ npm run typecheck
 
 ## Changelog
 
-`/changelog` and the homepage "What's new" card render the client repository's
-own `CHANGELOG.md` from `../client/`
-(and [on GitHub](https://github.com/faffa81/FeX-2026/blob/master/CHANGELOG.md)).
-There is no separate site changelog to keep in sync: write the notes once, in
-the client repo, in [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
-format.
+`/changelog` and the homepage "What's new" card render
+[`CHANGELOG.md`](CHANGELOG.md) at the root of this repository. There is no
+copy to sync and no second list: write the notes once, here, in
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. The client
+repository has no changelog any more; `../client/AGENTS.md` points here.
 
 ```markdown
 ## [2026.2] - 2026-12-20
@@ -54,22 +53,8 @@ format.
   [`src/data/site.ts`](src/data/site.ts) — the raw file on GitHub — so a new
   release appears without redeploying the site. It is cached for five minutes
   and silently falls back to the bundled copy when GitHub cannot be reached.
-
-### The bundled copy
-
-`src/generated/changelog.md` is a verbatim copy of the client's file. Refresh
-it with:
-
-```sh
-npm run sync-changelog                          # uses ../client
-npm run sync-changelog -- ../FeX-2026           # or point at it
-```
-
-`npm run dev` and `npm run build` run it first. When the client checkout is not
-next to this repo (a CI checkout, for example) the existing copy is kept, so
-builds never fail; run the command after editing the client changelog, or let
-the live refresh above pick the change up on its own.
-
+- The copy bundled into the build is `CHANGELOG.md` itself, imported with
+  Vite's `?raw`, so `npm run build` needs no extra step.
 The parser is [`src/lib/changelog.ts`](src/lib/changelog.ts) and sections are
 rendered with `marked`.
 
@@ -129,8 +114,7 @@ For a custom domain, add a `CNAME` file in `public/`, map the domain in
 
 ```
 AGENTS.md                 git and content rules for this repository
-src/generated/changelog.md client CHANGELOG.md, synced before dev and build
-scripts/sync-changelog.mjs mirrors ../client/CHANGELOG.md into src/generated/
+CHANGELOG.md              the changelog, written here and rendered by the site
 public/                   logo files
 scripts/spa-fallback.mjs  copies dist/index.html to dist/404.html after build
 src/App.tsx               shell: header, routes, footer, scroll handling

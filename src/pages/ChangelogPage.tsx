@@ -27,8 +27,8 @@ export function ChangelogPage() {
 
           {changelogEntries.length === 0 ? (
             <p className="empty-state">
-              No releases yet. The first entry appears here as soon as the
-              client repository&rsquo;s <code>CHANGELOG.md</code> has one.
+              No releases yet. The first entry appears here as soon as
+              <code>CHANGELOG.md</code> in this repository has one.
             </p>
           ) : (
             <ol className="changelog-list">
@@ -55,7 +55,7 @@ export function ChangelogPage() {
                       {entry.groups.map((group) => (
                         <section className="release-group" key={group.name}>
                           <h3>{group.name}</h3>
-                          {/* Rendered from the client repository's CHANGELOG.md. */}
+                          {/* Rendered from this repository's CHANGELOG.md. */}
                           <div
                             className="prose"
                             dangerouslySetInnerHTML={{ __html: group.html }}

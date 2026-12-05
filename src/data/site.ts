@@ -5,11 +5,11 @@ export const SITE = {
   repo: "faffa81/FeX-2026",
   repoUrl: "https://github.com/faffa81/FeX-2026",
   releasesUrl: "https://github.com/faffa81/FeX-2026/releases",
-  /** The client's own changelog, rendered live so notes need no site deploy. */
+  /** This repository's changelog, rendered live so notes need no site deploy. */
   changelogUrl:
-    "https://raw.githubusercontent.com/faffa81/FeX-2026/master/CHANGELOG.md",
+    "https://raw.githubusercontent.com/faffa81/FeXSite/main/CHANGELOG.md",
   changelogPageUrl:
-    "https://github.com/faffa81/FeX-2026/blob/master/CHANGELOG.md",
+    "https://github.com/faffa81/FeXSite/blob/main/CHANGELOG.md",
   discordUrl: "https://discord.gg/gH4Qhgjtah",
   ddnetUrl: "https://ddnet.org",
   tclientUrl: "https://github.com/TaterClient/TClient",

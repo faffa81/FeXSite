@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { SITE } from "../data/site";
-import snapshot from "../generated/changelog.md?raw";
+import snapshot from "../../CHANGELOG.md?raw";
 import { parseChangelog, sortEntries, type ChangelogEntry } from "./changelog";
 
 /**
- * `src/generated/changelog.md` is the client repository's own CHANGELOG.md,
- * copied in by `npm run sync-changelog` before dev and build. It is what the
- * page shows first, so nothing is blank while the live copy loads.
+ * `CHANGELOG.md` at the root of this repository is the changelog itself, imported
+ * with Vite's `?raw` so there is no generated copy to keep in sync. It is what
+ * the page shows first, so nothing is blank while the live copy loads.
  */
 export const bundledEntries: ChangelogEntry[] = sortEntries(
   parseChangelog(snapshot),
@@ -49,8 +49,8 @@ function writeCache(text: string): void {
 }
 
 /**
- * Renders the changelog from the client repository's CHANGELOG.md: the bundled
- * copy immediately, then the raw file from GitHub so new notes appear without
+ * Renders the changelog from this repository's CHANGELOG.md: the bundled copy
+ * immediately, then the raw file from GitHub so new notes appear without
  * redeploying the site. If GitHub is unreachable the bundled copy stays.
  */
 export function useChangelog(): ChangelogEntry[] {
