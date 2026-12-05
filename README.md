@@ -20,37 +20,52 @@ npm run typecheck
 
 ## Changelog
 
-`/changelog` and the homepage "What's new" card are rendered from
-[`changelog.md`](changelog.md) at the root of this repository — the single
-source of truth. To publish new notes:
+`/changelog` and the homepage "What's new" card render the client repository's
+own [`CHANGELOG.md`](https://github.com/faffa81/FeX-2026/blob/master/CHANGELOG.md).
+There is no separate site changelog to keep in sync: write the notes once, in
+the client repo, in [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+format.
 
-1. Open `changelog.md`.
-2. Add a new release heading **above** the previous release:
+```markdown
+## [2026.2] - 2026-12-20
 
-   ```markdown
-   ## [0.2.0] - 2026-12-20
+### Added
 
-   ### Added
+- A short line about something new, wrapped however you like.
 
-   - A short line about something new, wrapped however you like.
+### Fixed
 
-   ### Fixed
+- A line about something that broke and now works.
+```
 
-   - A line about something that broke and now works.
-   ```
+- `## [2026.2] - YYYY-MM-DD` opens a release and `## [Unreleased]` opens the
+  next one. Every `###` heading becomes a section (Added, Changed, Fixed,
+  Removed, Notes and anything else), wrapped lines are joined back into their
+  bullet, and text above the first `##` heading is ignored.
+- Entries sort newest first, `Unreleased` stays on top, and on the same day a
+  final release sorts above its beta.
+- The page also refetches `SITE.changelogUrl` in
+  [`src/data/site.ts`](src/data/site.ts) — the raw file on GitHub — so a new
+  release appears without redeploying the site. It is cached for five minutes
+  and silently falls back to the bundled copy when GitHub cannot be reached.
 
-3. Keep the heading shape `## [version] - YYYY-MM-DD`, use `### Added`,
-   `### Changed`, `### Fixed`, `### Removed` (skip empty ones) and start items
-   with `- `. Wrapped lines are joined back into their bullet.
+### The bundled copy
 
-Keep the file written for players: a handful of short `- ` lines per
-release, describing what is new. The client repository's `CHANGELOG.md` stays
-the full engineering log; this page only needs the highlights.
+`src/generated/changelog.md` is a verbatim copy of the client's file. Refresh
+it with:
 
-The parser (`src/lib/changelog.ts`) reads `##` release headings and `###`
-section headings, sorts entries newest first, pins `## [Unreleased]` to the top
-and renders each section with `marked`. Anything else in the file (the intro
-text) is ignored.
+```sh
+npm run sync-changelog                  # finds the client checkout next door
+npm run sync-changelog -- ../FeX-2026   # or point at it
+```
+
+`npm run dev` and `npm run build` run it first. When the client checkout is not
+next to this repo (a CI checkout, for example) the existing copy is kept, so
+builds never fail; run the command after editing the client changelog, or let
+the live refresh above pick the change up on its own.
+
+The parser is [`src/lib/changelog.ts`](src/lib/changelog.ts) and sections are
+rendered with `marked`.
 
 ## Download page and countdown
 

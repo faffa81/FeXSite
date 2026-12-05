@@ -7,7 +7,7 @@ import {
   formatReleaseDate,
   type ChangelogEntry,
 } from "../lib/changelog";
-import { latestEntry } from "../lib/changelogData";
+import { useChangelog } from "../lib/changelogData";
 import { trackPointer } from "../lib/pointerGlow";
 import { formatCountdown, useCountdown } from "../lib/useCountdown";
 import { useReveal } from "../lib/useReveal";
@@ -58,6 +58,9 @@ export function HomePage() {
   useReveal([]);
 
   const countdown = useCountdown(new Date(SITE.releaseUnlock).getTime());
+  const entries = useChangelog();
+  // The card says "latest release", so skip an Unreleased section on top.
+  const latestEntry = entries.find((entry) => !entry.unreleased) ?? entries[0] ?? null;
   const highlights = teaserItems(latestEntry);
 
   return (

@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
 import { formatReleaseDate } from "../lib/changelog";
-import { changelogEntries } from "../lib/changelogData";
+import { useChangelog } from "../lib/changelogData";
 import { useReveal } from "../lib/useReveal";
 
 export function ChangelogPage() {
   useReveal([]);
+  const changelogEntries = useChangelog();
 
   return (
     <>
@@ -26,8 +27,8 @@ export function ChangelogPage() {
 
           {changelogEntries.length === 0 ? (
             <p className="empty-state">
-              No releases yet. The first entry will show up here as soon as it
-              lands in <code>changelog.md</code>.
+              No releases yet. The first entry appears here as soon as the
+              client repository&rsquo;s <code>CHANGELOG.md</code> has one.
             </p>
           ) : (
             <ol className="changelog-list">
@@ -54,7 +55,7 @@ export function ChangelogPage() {
                       {entry.groups.map((group) => (
                         <section className="release-group" key={group.name}>
                           <h3>{group.name}</h3>
-                          {/* Authored in this repository's changelog.md. */}
+                          {/* Rendered from the client repository's CHANGELOG.md. */}
                           <div
                             className="prose"
                             dangerouslySetInnerHTML={{ __html: group.html }}
