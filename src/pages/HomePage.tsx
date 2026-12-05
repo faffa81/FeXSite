@@ -118,16 +118,18 @@ export function HomePage() {
           <ul className="feature-grid">
             {features.map((feature, index) => (
               <li
-                className="feature"
+                className="feature-item"
                 key={feature.title}
                 data-reveal
                 style={{ transitionDelay: `${index * 55}ms` }}
               >
-                <span className="feature-icon" aria-hidden="true">
-                  <FeatureIcon name={feature.icon} />
-                </span>
-                <h3>{feature.title}</h3>
-                <p>{feature.body}</p>
+                <div className="feature">
+                  <span className="feature-icon" aria-hidden="true">
+                    <FeatureIcon name={feature.icon} />
+                  </span>
+                  <h3>{feature.title}</h3>
+                  <p>{feature.body}</p>
+                </div>
               </li>
             ))}
           </ul>

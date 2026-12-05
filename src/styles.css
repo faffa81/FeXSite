@@ -424,7 +424,12 @@ button {
   margin-top: 2.5rem;
 }
 
+.feature-item {
+  display: grid;
+}
+
 .feature {
+  height: 100%;
   padding: 1.5rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
