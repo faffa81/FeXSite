@@ -121,7 +121,8 @@ For a custom domain, add a `CNAME` file in `public/`, map the domain in
 ## Structure
 
 ```
-changelog.md              copy of the client changelog (single source of truth)
+src/generated/changelog.md client CHANGELOG.md, synced before dev and build
+scripts/sync-changelog.mjs mirrors the client changelog into src/generated/
 public/                   logo files
 scripts/spa-fallback.mjs  copies dist/index.html to dist/404.html after build
 src/App.tsx               shell: header, routes, footer, scroll handling
