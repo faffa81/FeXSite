@@ -78,7 +78,7 @@ function CountdownPanel(props: CountdownPanelProps) {
       >
         {units.map((unit) => (
           <div className="countdown-unit" key={unit.label}>
-            <span className="countdown-value">
+            <span className="countdown-value" key={unit.value}>
               {String(unit.value).padStart(2, "0")}
             </span>
             <span className="countdown-label">{unit.label}</span>

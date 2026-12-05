@@ -8,6 +8,7 @@ import {
   type ChangelogEntry,
 } from "../lib/changelog";
 import { latestEntry } from "../lib/changelogData";
+import { trackPointer } from "../lib/pointerGlow";
 import { formatCountdown, useCountdown } from "../lib/useCountdown";
 import { useReveal } from "../lib/useReveal";
 
@@ -61,7 +62,8 @@ export function HomePage() {
 
   return (
     <>
-      <section className="hero">
+      <section className="hero" onPointerMove={trackPointer}>
+        <span className="hero-glow" aria-hidden="true" />
         <div className="shell">
           <div className="hero-inner">
             <p className="eyebrow">
@@ -116,7 +118,7 @@ export function HomePage() {
                 data-reveal
                 style={{ transitionDelay: `${index * 55}ms` }}
               >
-                <div className="feature">
+                <div className="feature" onPointerMove={trackPointer}>
                   <span className="feature-icon" aria-hidden="true">
                     <FeatureIcon name={feature.icon} />
                   </span>

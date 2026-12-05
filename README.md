@@ -125,7 +125,13 @@ src/styles.css            all styling: tokens, layout, motion
 - One accent colour (red, `--accent` in `src/styles.css`) on a near-black base.
 - Motion is CSS only: fade/slide-up on scroll, hover transitions and a page
   transition. `prefers-reduced-motion: reduce` removes all of it.
-- The scrollbar is themed with `scrollbar-color`/`scrollbar-width` plus
-  `::-webkit-scrollbar` fallbacks for older browsers.
+- Wide screens (1200px and up) get a custom scroll rail instead of the native
+  scrollbar: a gradient trail with a glowing bead that marks your position,
+  reads the percentage on hover and can be dragged to scroll. Narrower screens
+  keep the themed native scrollbar. It lives in
+  `src/components/ScrollRail.tsx`.
+- The hero light follows the pointer and feature cards pick up a soft sheen,
+  both driven by `src/lib/pointerGlow.ts`, and the hero bloom drifts slowly.
+  All of it is switched off under `prefers-reduced-motion: reduce`.
 - Semantic landmarks, one `h1` per page, a skip link, visible focus rings and
   `aria-current` on the active nav item.

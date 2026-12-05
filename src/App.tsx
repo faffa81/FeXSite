@@ -1,3 +1,4 @@
+import { ScrollRail } from "./components/ScrollRail";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { ChangelogPage } from "./pages/ChangelogPage";
@@ -51,6 +52,7 @@ export function App() {
         </Routes>
       </main>
       <SiteFooter />
+      <ScrollRail />
       <RouteEffects />
     </>
   );
