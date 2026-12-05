@@ -1,10 +1,12 @@
-import { useEffect } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { ChangelogPage } from "./pages/ChangelogPage";
+import { DownloadPage } from "./pages/DownloadPage";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
+import { RoadmapPage } from "./pages/RoadmapPage";
+import { useEffect } from "react";
+import { Route, Routes, useLocation } from "react-router-dom";
 
 function RouteEffects() {
   const { pathname, hash } = useLocation();
@@ -42,6 +44,8 @@ export function App() {
       <main id="content" className="page" key={pathname}>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/download" element={<DownloadPage />} />
+          <Route path="/roadmap" element={<RoadmapPage />} />
           <Route path="/changelog" element={<ChangelogPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

@@ -1,11 +1,14 @@
 import { Link } from "react-router-dom";
 import { FeatureIcon, type FeatureIconName } from "../components/Icons";
+import { plannedRoadmapItems } from "../data/roadmap";
+import { SITE } from "../data/site";
 import {
   entryHighlights,
   formatReleaseDate,
   type ChangelogEntry,
 } from "../lib/changelog";
 import { latestEntry } from "../lib/changelogData";
+import { formatCountdown, useCountdown } from "../lib/useCountdown";
 import { useReveal } from "../lib/useReveal";
 
 type Feature = {
@@ -47,23 +50,13 @@ const features: Feature[] = [
   },
 ];
 
-const planned = [
-  "Start menu overhaul",
-  "Quickactions",
-  "Auto dummy join",
-  "Joining entries",
-];
-
-const teaserItems = (entry: ChangelogEntry | null): string[] => {
-  if (!entry) {
-    return [];
-  }
-  return entryHighlights(entry).slice(0, 3);
-};
+const teaserItems = (entry: ChangelogEntry | null): string[] =>
+  entry ? entryHighlights(entry).slice(0, 3) : [];
 
 export function HomePage() {
   useReveal([]);
 
+  const countdown = useCountdown(new Date(SITE.releaseUnlock).getTime());
   const highlights = teaserItems(latestEntry);
 
   return (
@@ -76,8 +69,8 @@ export function HomePage() {
               Built on DDNet 20.1
             </p>
             <h1>
-              A faster, sharper way to play{" "}
-              <span className="accent">DDNet</span>.
+              A faster, sharper way to play <span className="accent">DDNet</span>
+              .
             </h1>
             <p className="hero-lede">
               FeX is a fast, modern DDNet client for players who want more: a
@@ -85,15 +78,15 @@ export function HomePage() {
               your way, with full DDNet 20.1 server compatibility.
             </p>
             <div className="hero-actions">
-              <Link className="btn btn-primary" to="/changelog">
-                See what&rsquo;s new
+              <Link className="btn btn-primary" to="/download">
+                Download FeX
                 <span className="arrow" aria-hidden="true">
                   &rarr;
                 </span>
               </Link>
-              <a className="btn btn-ghost" href="#features">
-                Explore features
-              </a>
+              <Link className="btn btn-ghost" to="/changelog">
+                See what&rsquo;s new
+              </Link>
             </div>
             <ul className="hero-meta">
               <li>Forked from Tater Client</li>
@@ -142,17 +135,58 @@ export function HomePage() {
             <p className="kicker">More coming</p>
             <h2 id="roadmap-title">Still in the workshop.</h2>
             <p className="roadmap-lede">
-              FeX is growing. These are the next items on the board — not
-              shipped yet, so nothing to promise but plenty to look forward to.
+              FeX is growing. These are the next planned items on the board —
+              not shipped yet, so nothing to promise but plenty to look forward
+              to.
             </p>
             <ul className="roadmap-list">
-              {planned.map((item) => (
-                <li className="pill" key={item}>
+              {plannedRoadmapItems.map((item) => (
+                <li className="pill" key={item.name}>
                   <span className="dot" aria-hidden="true" />
-                  {item}
+                  {item.name}
                 </li>
               ))}
             </ul>
+            <p className="roadmap-actions">
+              <Link className="text-link" to="/roadmap">
+                See the full roadmap
+                <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="download-title">
+        <div className="shell">
+          <div className="download-band" data-reveal>
+            <div className="download-band-body">
+              <p className="kicker">Download</p>
+              <h2 id="download-title">
+                {countdown.unlocked ? "FeX is out now." : "FeX lands on Sunday."}
+              </h2>
+              <p>
+                {countdown.unlocked
+                  ? "Grab the newest build from GitHub. It is always the latest release, with download counts straight from the release assets."
+                  : `The first build unlocks on ${SITE.releaseUnlockLabel}. The download page always points at the latest GitHub release.`}
+              </p>
+            </div>
+            {countdown.unlocked ? (
+              <Link className="btn btn-primary" to="/download">
+                Get the latest build
+                <span className="arrow" aria-hidden="true">
+                  &rarr;
+                </span>
+              </Link>
+            ) : (
+              <div className="download-band-timer">
+                <span className="timer-value">{formatCountdown(countdown)}</span>
+                <Link className="text-link" to="/download">
+                  Download page
+                  <span aria-hidden="true">&rarr;</span>
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -193,6 +227,32 @@ export function HomePage() {
               Read the full changelog
               <span aria-hidden="true">&rarr;</span>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="community-title">
+        <div className="shell">
+          <div className="community" data-reveal>
+            <div>
+              <p className="kicker">Community</p>
+              <h2 id="community-title">Talk to other players.</h2>
+              <p>
+                Bug reports, map talk, builds and release news all happen in the
+                FeX Discord. Join us and say hi.
+              </p>
+            </div>
+            <a
+              className="btn btn-ghost"
+              href={SITE.discordUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Join the Discord
+              <span className="arrow" aria-hidden="true">
+                &rarr;
+              </span>
+            </a>
           </div>
         </div>
       </section>

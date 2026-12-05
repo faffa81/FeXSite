@@ -921,3 +921,410 @@ html.no-reveal-transition [data-reveal] {
     transform: none;
   }
 }
+
+/* ------------------------------------------------------ logo in the chrome */
+.brand-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  object-fit: cover;
+  box-shadow: 0 4px 16px rgba(255, 51, 75, 0.22);
+}
+
+.footer-brand .brand-logo {
+  width: 30px;
+  height: 30px;
+}
+
+/* ------------------------------------------------------------- nav button */
+.nav-list a.nav-cta {
+  padding: 0.5rem 0.9rem;
+  border-radius: 9px;
+  background: var(--accent-strong);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 8px 20px -12px rgba(255, 51, 75, 0.9);
+}
+
+.nav-list a.nav-cta:hover,
+.nav-list a.nav-cta[aria-current="page"] {
+  background: #bf0d23;
+  color: #fff;
+}
+
+/* -------------------------------------------------------------- scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 51, 75, 0.55) #0a0a0c;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0c;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid #0a0a0c;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 51, 75, 0.85),
+    rgba(176, 10, 30, 0.9)
+  );
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ff334b, #c10d24);
+}
+
+/* --------------------------------------------------------- download band */
+.download-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--accent-line);
+  border-radius: calc(var(--radius) + 4px);
+  background:
+    radial-gradient(
+      120% 140% at 0% 0%,
+      rgba(255, 51, 75, 0.14),
+      rgba(255, 255, 255, 0.015) 55%
+    ),
+    var(--surface);
+}
+
+.download-band-body {
+  max-width: 58ch;
+}
+
+.download-band h2 {
+  margin-top: 0.6rem;
+  font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.download-band p:not(.kicker) {
+  margin-top: 0.6rem;
+  color: var(--text-muted);
+}
+
+.download-band-timer {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+}
+
+.timer-value {
+  font-family: var(--mono);
+  font-size: clamp(1.15rem, 3vw, 1.5rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+/* ------------------------------------------------------------- community */
+.community {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 2px);
+  background: var(--surface);
+}
+
+.community h2 {
+  margin-top: 0.6rem;
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.community p:not(.kicker) {
+  margin-top: 0.5rem;
+  max-width: 55ch;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------- download page */
+.download-section {
+  padding-top: clamp(1rem, 2vw, 1.5rem);
+}
+
+.download-panel {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 4px);
+  background:
+    linear-gradient(
+      160deg,
+      rgba(255, 51, 75, 0.08),
+      rgba(255, 255, 255, 0.015) 45%
+    ),
+    var(--surface);
+}
+
+.download-panel h2 {
+  font-size: 1.3rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.panel-head h2 {
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+.panel-note {
+  margin-top: 1.25rem;
+  max-width: 62ch;
+  color: var(--text-muted);
+}
+
+.panel-note a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.panel-actions {
+  margin-top: 1.5rem;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  max-width: 560px;
+}
+
+.countdown-unit {
+  display: grid;
+  gap: 0.3rem;
+  justify-items: center;
+  padding: 1rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.countdown-value {
+  font-family: var(--mono);
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--text);
+}
+
+.countdown-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.asset-list {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.asset-button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.asset-button:hover {
+  border-color: var(--accent-line);
+  background: rgba(255, 51, 75, 0.08);
+  transform: translateY(-1px);
+}
+
+.asset-platform {
+  font-weight: 620;
+  color: var(--text);
+}
+
+.asset-meta {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+  margin: 1.75rem 0 0;
+}
+
+.stat {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  margin: 0.3rem 0 0;
+  font-family: var(--mono);
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+/* ---------------------------------------------------------- roadmap page */
+.roadmap-section {
+  padding-top: clamp(1rem, 2vw, 1.5rem);
+}
+
+.roadmap-page-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.85rem;
+}
+
+.roadmap-item {
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.roadmap-item:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.roadmap-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.roadmap-item h2 {
+  font-size: 1.02rem;
+  font-weight: 640;
+  letter-spacing: -0.01em;
+}
+
+.roadmap-item p {
+  margin-top: 0.45rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.status {
+  flex: none;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.status-planned {
+  border-color: var(--accent-line);
+  background: rgba(255, 51, 75, 0.1);
+  color: #ff8896;
+}
+
+.roadmap-actions {
+  margin-top: 1.25rem;
+}
+
+/* --------------------------------------------------------- footer credits */
+.footer-credits {
+  max-width: 82ch;
+  margin-top: 2rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.footer-credits a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  transition: color 0.18s ease;
+}
+
+.footer-credits a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* ------------------------------------------------- small-screen header */
+@media (max-width: 620px) {
+  .header-inner {
+    flex-wrap: wrap;
+    padding-block: 0.6rem;
+    row-gap: 0.35rem;
+  }
+
+  .header-inner nav {
+    width: 100%;
+  }
+
+  .nav-list {
+    flex-wrap: wrap;
+    gap: 0.15rem;
+  }
+
+  .nav-list a {
+    padding-inline: 0.6rem;
+  }
+}
+
+/* ---------------------------------------------- reduced motion (new parts) */
+@media (prefers-reduced-motion: reduce) {
+  .roadmap-item:hover,
+  .asset-button:hover {
+    transform: none;
+  }
+}
