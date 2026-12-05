@@ -15,7 +15,13 @@ export function useReveal(deps: readonly unknown[] = []): void {
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    if (reducedMotion || typeof IntersectionObserver === "undefined") {
+    // A background tab never receives intersection callbacks, so show the
+    // content instead of leaving it hidden until the tab is opened.
+    if (
+      reducedMotion ||
+      typeof IntersectionObserver === "undefined" ||
+      document.visibilityState === "hidden"
+    ) {
       nodes.forEach((node) => node.classList.add("is-visible"));
       return;
     }
