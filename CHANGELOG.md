@@ -27,8 +27,21 @@ every line below is something a player coming from TClient does not have yet.
   rounded corners. The module list scrolls with the wheel or its bar, and every
   card stays whole instead of being cut off at the bottom. It only lists FeX
   features.
-- Two ClickGUI cursors, the default arrow or a FeX dot with a ring, each with its
-  own colour and size.
+- Three ClickGUI cursor presets: the default arrow, a FeX dot with a ring, or a
+  soft halo. The halo's outer ring and inner dot each have their own colour,
+  opacity and rainbow switch.
+- A HUD editor that moves, scales and hides every element, including chat and
+  the TClient status bar and frozen display. A grid opens around the pointer,
+  and right-clicking an element opens its settings and shows where it sits.
+- Anchoring and connecting HUD elements: an anchored element follows the one it
+  points at, and connected elements join with liquid rounded corners.
+- Per-element liquid, frosted or solid backgrounds, with separate background and
+  text colours, rounding, padding and opacity.
+- Editable password and quick-action pages inside FeX settings, so logins,
+  actions, cooldowns and conditions can be added and changed without the
+  console.
+- Rebindable ClickGUI hotkeys for the panel, password manager, quick actions,
+  HUD editor and 1v1 panel.
 - FeX Fast input, measured in game ticks: every extra tick removes a tick of
   visible delay, up to five, with a smoothing slider, an automatic safety margin
   and an option to give other players the same lead.
