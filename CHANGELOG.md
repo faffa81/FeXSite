@@ -78,3 +78,17 @@ every line below is something a player coming from TClient does not have yet.
   card follows the same motion.
 - Pill switches with one shared geometry, so the knob never overlaps its track
   and switches that show a value are wide enough for their digits.
+- HUD editor outlines that hug the score, timer and health elements at any size,
+  and a clean selected marker on background and text colour swatches instead of
+  white corners.
+- Saved logins stored in an encrypted vault instead of the readable settings
+  file; leaving the label empty remembers the current server and signs in
+  automatically when it is joined again.
+- A small FeX version and build number label at the bottom of the screen, with
+  a switch in FeX settings.
+- The running FeX version and build number are reported to servers in the
+  normal version handshake.
+- ClickGUI sliders that ease into a new value and respond to the mouse wheel,
+  and settings sliders that can be wheeled without holding a modifier.
+- Turning animations off also stops the HUD editor's pulsing, rocking and the
+  cursor rainbow instead of leaving some motion running.
