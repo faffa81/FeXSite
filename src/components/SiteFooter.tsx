@@ -97,6 +97,11 @@ export function SiteFooter() {
 
         <div className="footer-legal">
           <p>© 2026 FeX.</p>
+          <nav className="footer-legal-links" aria-label="Legal">
+            <Link to="/legal">Legal notice</Link>
+            <Link to="/privacy">Privacy</Link>
+          </nav>
+          <p>No cookies. No tracking.</p>
           <p>Not affiliated with the DDNet project.</p>
         </div>
       </div>

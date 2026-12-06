@@ -7,8 +7,8 @@ in `website/`, the client in `client/` and the launcher in `client/launcher/`.
 Each has its own history and is committed and pushed on its own — see
 [`AGENTS.md`](AGENTS.md) for that rule.
 
-Pages: a marketing homepage, `/download`, `/roadmap` and `/changelog`. Static
-output, no backend, no database.
+Pages: a marketing homepage, `/download`, `/roadmap`, `/changelog` and the two
+legal pages `/legal` and `/privacy`. Static output, no backend, no database.
 
 ## Quick start
 
@@ -85,6 +85,19 @@ mirrors the client's `ROADMAP.md`. Each item is `planned` (not shipped) or
 `inherited` (already part of the Tater Client base). The homepage shows only the
 planned ones.
 
+## Legal pages
+
+`/legal` is a plain-English legal notice and `/privacy` says what the site does
+with data — no statutory citations, just the facts a visitor needs. The
+provider's name, street, city and email live in
+[`src/data/legal.ts`](src/data/legal.ts); while those still hold bracketed
+placeholders, the notice shows a visible warning. Fill them in before
+publishing.
+
+The site sets no cookies and runs no tracker, so there is no consent banner —
+the privacy page documents the GitHub Pages hosting and the direct GitHub API
+calls instead.
+
 ## Deploying (GitHub Pages)
 
 The repository is [`faffa81/FeXSite`](https://github.com/faffa81/FeXSite) and
@@ -119,12 +132,14 @@ public/                   logo files
 scripts/spa-fallback.mjs  copies dist/index.html to dist/404.html after build
 src/App.tsx               shell: header, routes, footer, scroll handling
 src/data/site.ts          repo, Discord, credit links and the release moment
+src/data/legal.ts         operator name, address and email for the legal pages
 src/data/roadmap.ts       roadmap items and their status
 src/lib/changelog.ts      markdown -> release entries and section groups
 src/lib/release.ts        GitHub releases: latest build, assets, download totals
 src/lib/useCountdown.ts   release countdown
 src/lib/useReveal.ts      scroll-reveal observer (reduced-motion aware)
-src/pages/                Home, Download, Roadmap, Changelog, NotFound
+src/pages/                Home, Download, Roadmap, Changelog, Legal, Privacy,
+                          NotFound
 src/styles.css            all styling: tokens, layout, motion
 ```
 

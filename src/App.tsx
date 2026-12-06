@@ -4,7 +4,9 @@ import { SiteHeader } from "./components/SiteHeader";
 import { ChangelogPage } from "./pages/ChangelogPage";
 import { DownloadPage } from "./pages/DownloadPage";
 import { HomePage } from "./pages/HomePage";
+import { LegalPage } from "./pages/LegalPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
+import { PrivacyPage } from "./pages/PrivacyPage";
 import { RoadmapPage } from "./pages/RoadmapPage";
 import { useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
@@ -48,6 +50,8 @@ export function App() {
           <Route path="/download" element={<DownloadPage />} />
           <Route path="/roadmap" element={<RoadmapPage />} />
           <Route path="/changelog" element={<ChangelogPage />} />
+          <Route path="/legal" element={<LegalPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
