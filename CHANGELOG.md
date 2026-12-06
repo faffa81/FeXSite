@@ -95,5 +95,7 @@ every line below is something a player coming from TClient does not have yet.
 - A quick actions overhaul: the editor is now a bind-wheel-style circle with
   click-to-select and right-click swapping, and the in-game wheel follows the
   pointer with the same cursor and opening motion.
-- The FeX logo now appears in the main-menu header instead of falling back to
-  the letter tile.
+- The FeX logo now appears in the main-menu header instead of falling back to the letter tile.
+- Encrypted playtime tracking that shows total hours, in-game hours, the launch count and the first-played date in the main menu.
+- A one-time 20-second cosmic opening sequence with sound on first launch, and a loading screen rebuilt with stars, orbit rings and a trailer-style progress line.
+- Stretched-aspect presets from 4:3 through 32:9 and portrait 9:16, with Everything, Game only, HUD only and Menus only scopes that leave the actual resolution untouched.
