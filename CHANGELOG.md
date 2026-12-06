@@ -95,3 +95,5 @@ every line below is something a player coming from TClient does not have yet.
 - A quick actions overhaul: the editor is now a bind-wheel-style circle with
   click-to-select and right-click swapping, and the in-game wheel follows the
   pointer with the same cursor and opening motion.
+- The FeX logo now appears in the main-menu header instead of falling back to
+  the letter tile.
