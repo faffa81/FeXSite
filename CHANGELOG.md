@@ -92,3 +92,6 @@ every line below is something a player coming from TClient does not have yet.
   and settings sliders that can be wheeled without holding a modifier.
 - Turning animations off also stops the HUD editor's pulsing, rocking and the
   cursor rainbow instead of leaving some motion running.
+- A quick actions overhaul: the editor is now a bind-wheel-style circle with
+  click-to-select and right-click swapping, and the in-game wheel follows the
+  pointer with the same cursor and opening motion.
