@@ -23,7 +23,10 @@ every line below is something a player coming from TClient does not have yet.
 - Three button surfaces (soft, glass and outline), switched live in FeX settings.
 - The FeX ClickGUI: one overlay for every FeX feature, opened with right shift.
   Categories and module cards unfold, the search field filters every module, and
-  the red surface drifts while it is open. It only lists FeX features.
+  the red surface drifts while it is open without spilling over the panel's
+  rounded corners. The module list scrolls with the wheel or its bar, and every
+  card stays whole instead of being cut off at the bottom. It only lists FeX
+  features.
 - Two ClickGUI cursors, the default arrow or a FeX dot with a ring, each with its
   own colour and size.
 - FeX Fast input, measured in game ticks: every extra tick removes a tick of
